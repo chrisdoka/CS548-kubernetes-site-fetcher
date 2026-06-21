@@ -1,0 +1,12 @@
+apiVersion: v1          # The K8s API version for core objects like Pods
+kind: Pod               # We are defining a Pod (smallest K8s unit)
+metadata:
+  name: nginx-pod       # The name we'll use with kubectl to refer to this pod
+  labels:
+    app: nginx          # Labels help select/filter objects later
+spec:
+  containers:
+    - name: nginx                        # Name of the container inside the pod
+      image: nginx:1.27.4-alpine         # The Docker image to run
+      ports:
+        - containerPort: 80              # The port Nginx listens on inside the container
